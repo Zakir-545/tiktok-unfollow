@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>UnfollowPro – TikTok Unfollow Tool | Clean Your Feed Instantly</title>
+  <meta name="description" content="One-click unfollow for TikTok. Remove non-followers, wipe your entire list, and watch live progress in a stunning clock visualizer. No login needed. 604+ creators trust it." />
+  <meta name="keywords" content="TikTok unfollow tool, TikTok cleaner, unfollow non-followers, TikTok Chrome extension" />
+  <meta name="author" content="Zakir Khan" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="UnfollowPro – Clean Your TikTok Following List Instantly" />
+  <meta property="og:description" content="One-click unfollow for TikTok. No login needed. Live clock visualizer. 604+ users." />
+  <meta property="og:image" content="assets/images/og-image.svg" />
+  <meta property="og:type" content="website" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="UnfollowPro – TikTok Unfollow Tool" />
+  <meta name="twitter:description" content="Clean your TikTok following list in seconds. One-click. No login." />
+  <meta name="twitter:image" content="assets/images/og-image.svg" />
+
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ===== NOISE OVERLAY ===== -->
+  <div class="noise-overlay"></div>
+
+  <!-- ===== CURSOR GLOW ===== -->
+  <div class="cursor-glow" id="cursorGlow"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+
+  <!-- ===== ADVANCED NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <!-- Animated border beam -->
+    <div class="nav-beam"></div>
+
+    <div class="nav-inner">
+      <!-- Logo -->
+      <a href="#" class="nav-logo">
+        <div class="logo-icon">
+          <svg width="22" height="22" viewBox="0 0 26 26" fill="none">
+            <path d="M13 2C7 2 2 7 2 13s5 11 11 11 11-5 11-11S19 2 13 2z" fill="url(#navLg)"/>
+            <path d="M17 9v5.5a2.5 2.5 0 01-5 0V9" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+            <path d="M17 9c1.5 0 2.5 1 2.5 2.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="navLg" x1="2" y1="2" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#ff2d55"/><stop offset="1" stop-color="#ff6b35"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="logo-pulse"></div>
+        </div>
+        <span class="logo-text">Unfollow<span class="logo-pro">Pro</span></span>
+      </a>
+
+      <!-- Center pill nav -->
+      <div class="nav-pill-wrap">
+        <ul class="nav-links">
+          <li><a href="#features" class="nav-link">Features</a></li>
+          <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
+          <li><a href="#pricing" class="nav-link">Pricing</a></li>
+          <li><a href="#faq" class="nav-link">FAQ</a></li>
+        </ul>
+        <div class="nav-pill-indicator"></div>
+      </div>
+
+      <!-- Right actions -->
+      <div class="nav-actions">
+        <!-- Live user count -->
+        <div class="nav-live-badge">
+          <span class="live-dot"></span>
+          <span>604 users</span>
+        </div>
+
+        <!-- Theme toggle -->
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <span class="toggle-track">
+            <span class="toggle-thumb">
+              <svg class="icon-sun" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <circle cx="12" cy="12" r="5"/>
+                <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+              </svg>
+              <svg class="icon-moon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+              </svg>
+            </span>
+          </span>
+        </button>
+
+        <a href="https://zakirkhan6269.gumroad.com/l/oktqr" target="_blank" class="btn btn-primary nav-cta">
+          <span class="btn-text">Get Extension</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#features">Features</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://zakirkhan6269.gumroad.com/l/oktqr" target="_blank" class="btn btn-primary" style="margin-top:8px;justify-content:center;">Get Extension →</a>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+      <div class="grid-overlay"></div>
+      <!-- Floating particles -->
+      <div class="particles" id="particles"></div>
+    </div>
+
+    <div class="hero-inner container">
+      <div class="hero-badge" data-aos="fade-down">
+        <span class="badge-dot"></span>
+        <span>604 active users &nbsp;·&nbsp; Chrome Extension &nbsp;·&nbsp; ⭐ 4.8 rating</span>
+      </div>
+
+      <h1 class="hero-title" data-aos="fade-up" data-aos-delay="100">
+        Clean Your TikTok<br/>
+        <span class="gradient-text typed-text">Following List</span><br/>
+        In Seconds.
+      </h1>
+
+      <p class="hero-sub" data-aos="fade-up" data-aos-delay="200">
+        One-click unfollow for everyone who isn't following you back.<br/>
+        Live clock visualizer. No login needed. Built for speed.
+      </p>
+
+      <div class="hero-ctas" data-aos="fade-up" data-aos-delay="300">
+        <a href="https://zakirkhan6269.gumroad.com/l/oktqr" target="_blank" class="btn btn-primary btn-lg btn-glow">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2zm-1 14.414l-3.707-3.707 1.414-1.414L11 13.586l5.293-5.293 1.414 1.414L11 16.414z"/></svg>
+          Get Started – $8.99/mo
+        </a>
+        <a href="https://chromewebstore.google.com/detail/nkmoikigidkddlclieocfgjfgifimcln?utm_source=item-share-cb" target="_blank" class="btn btn-ghost btn-lg">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          View on Chrome Store
+        </a>
+      </div>
+
+      <div class="hero-stats" data-aos="fade-up" data-aos-delay="400">
+        <div class="stat">
+          <span class="stat-num" data-count="604">0</span>
+          <span class="stat-label">Active Users</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">⭐ 4.8</span>
+          <span class="stat-label">Chrome Rating</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">1-click</span>
+          <span class="stat-label">Unfollow</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">0ms</span>
+          <span class="stat-label">Lag</span>
+        </div>
+      </div>
+
+      <!-- ===== HERO DEMO with CLOCK VISUALIZER ===== -->
+      <div class="hero-demo" id="heroDemo" data-aos="fade-up" data-aos-delay="500">
+        <div class="demo-window">
+          <div class="demo-titlebar">
+            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            <span class="demo-url">tiktok.com/following</span>
+            <span class="demo-secure">🔒</span>
+          </div>
+          <div class="demo-content">
+            <div class="demo-panel">
+              <div class="demo-header">
+                <div class="demo-logo-row">
+                  <div class="demo-logo-icon">
+                    <svg width="16" height="16" viewBox="0 0 26 26" fill="none">
+                      <path d="M13 2C7 2 2 7 2 13s5 11 11 11 11-5 11-11S19 2 13 2z" fill="url(#dLg)"/>
+                      <path d="M17 9v5.5a2.5 2.5 0 01-5 0V9" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+                      <path d="M17 9c1.5 0 2.5 1 2.5 2.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+                      <defs>
+                        <linearGradient id="dLg" x1="2" y1="2" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+                          <stop stop-color="#ff2d55"/><stop offset="1" stop-color="#ff6b35"/>
+                        </linearGradient>
+                      </defs>
+                    </svg>
+                  </div>
+                  <span class="demo-title">UnfollowPro</span>
+                </div>
+                <div class="demo-status-pill">
+                  <span class="status-dot-anim"></span>
+                  <span id="demoStatusText">Ready</span>
+                </div>
+              </div>
+
+              <div class="demo-btns">
+                <div class="demo-btn active" id="demoBtnNonFollowers">Unfollow Non-Followers</div>
+                <div class="demo-btn" id="demoBtnAll">Unfollow Everyone</div>
+              </div>
+
+              <div class="demo-progress-wrap">
+                <div class="demo-progress-label">
+                  <span id="demoActionLabel">Unfollowing...</span>
+                  <span class="demo-count" id="demoCountEl">0 / 280</span>
+                </div>
+                <div class="demo-bar-track">
+                  <div class="demo-bar-fill" id="demoBarFill"></div>
+                </div>
+              </div>
+
+              <!-- ===== CLOCK CIRCLE VISUALIZER ===== -->
+              <div class="clock-visualizer" id="clockVisualizer">
+                <div class="clock-ring clock-ring-outer"></div>
+                <div class="clock-ring clock-ring-inner"></div>
+                <!-- Clock tick marks -->
+                <div class="clock-ticks" id="clockTicks"></div>
+                <!-- Center display -->
+                <div class="clock-center">
+                  <div class="clock-center-num" id="clockCenterNum">0</div>
+                  <div class="clock-center-label">unfollowed</div>
+                </div>
+                <!-- Avatars orbiting -->
+                <div class="clock-avatars" id="clockAvatars"></div>
+                <!-- Clock hands -->
+                <div class="clock-hand clock-hand-hour" id="clockHandHour"></div>
+                <div class="clock-hand clock-hand-minute" id="clockHandMinute"></div>
+                <div class="clock-hand-dot"></div>
+              </div>
+
+              <div class="demo-mini-stats">
+                <div class="mini-stat">
+                  <span class="mini-num" id="miniRate">0</span>
+                  <span class="mini-label">per sec</span>
+                </div>
+                <div class="mini-stat">
+                  <span class="mini-num" id="miniEta">--</span>
+                  <span class="mini-label">ETA (sec)</span>
+                </div>
+                <div class="mini-stat">
+                  <span class="mini-num" id="miniPct">0%</span>
+                  <span class="mini-label">complete</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating glow badges -->
+        <div class="demo-float-badge badge-top-right">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00d4aa" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          <span>Live Progress</span>
+        </div>
+        <div class="demo-float-badge badge-bottom-left">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ff6b35" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>No login needed</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURES ===== -->
+  <section class="features section" id="features">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Why UnfollowPro</span>
+        <h2 class="section-title">Everything you need to <span class="gradient-text">reset your feed</span></h2>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card" data-delay="0">
+          <div class="feature-icon-wrap">
+            <div class="feature-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/>
+                <line x1="23" y1="11" x2="17" y2="11"/></svg>
+            </div>
+          </div>
+          <h3>Remove Non-Followers Instantly</h3>
+          <p>Detect and unfollow everyone who isn't following you back — no manual scrolling, no frustration.</p>
+          <div class="feature-glow"></div>
+        </div>
+
+        <div class="feature-card" data-delay="80">
+          <div class="feature-icon-wrap">
+            <div class="feature-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/>
+                <path d="M9 6V4h6v2"/></svg>
+            </div>
+          </div>
+          <h3>Wipe Entire List in One Tap</h3>
+          <p>Clear your complete following list — friends and followers — in a single button click.</p>
+          <div class="feature-glow"></div>
+        </div>
+
+        <div class="feature-card" data-delay="160">
+          <div class="feature-icon-wrap">
+            <div class="feature-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+            </div>
+          </div>
+          <h3>No Login Required</h3>
+          <p>Install, pin, and start. UnfollowPro works directly within your existing TikTok session.</p>
+          <div class="feature-glow"></div>
+        </div>
+
+        <div class="feature-card" data-delay="240">
+          <div class="feature-icon-wrap">
+            <div class="feature-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+          </div>
+          <h3>Live Clock Visualizer</h3>
+          <p>Watch each unfollow appear as a vibrant circular avatar around a real-time clock face — every action in full color.</p>
+          <div class="feature-glow"></div>
+        </div>
+
+        <div class="feature-card" data-delay="320">
+          <div class="feature-icon-wrap">
+            <div class="feature-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+          </div>
+          <h3>Ultra-Fast Performance</h3>
+          <p>Optimized for speed. Process hundreds of follows without slowdowns or browser freezes.</p>
+          <div class="feature-glow"></div>
+        </div>
+
+        <div class="feature-card" data-delay="400">
+          <div class="feature-icon-wrap">
+            <div class="feature-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+          </div>
+          <h3>Safe & Private</h3>
+          <p>No data collection, no external servers. Everything runs locally inside your browser tab.</p>
+          <div class="feature-glow"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOW IT WORKS ===== -->
+  <section class="how-it-works section" id="how-it-works">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Simple Setup</span>
+        <h2 class="section-title">Up and running in <span class="gradient-text">under 60 seconds</span></h2>
+      </div>
+
+      <div class="steps-wrap">
+        <div class="steps-line"></div>
+        <div class="step" data-step="1">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h3>Install & Pin</h3>
+            <p>Add UnfollowPro from the Chrome Web Store and pin it to your toolbar for instant access.</p>
+          </div>
+        </div>
+        <div class="step" data-step="2">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h3>Launch TikTok</h3>
+            <p>Click the extension icon — it opens TikTok automatically if it's not already open.</p>
+          </div>
+        </div>
+        <div class="step" data-step="3">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h3>Open Your Following List</h3>
+            <p>Press "Open Following List →" and wait for it to fully load before proceeding.</p>
+          </div>
+        </div>
+        <div class="step" data-step="4">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <h3>Pick Your Action</h3>
+            <p>Choose to unfollow only non-followers, or wipe your entire list in one go.</p>
+          </div>
+        </div>
+        <div class="step" data-step="5">
+          <div class="step-num">5</div>
+          <div class="step-body">
+            <h3>Watch the Clock Spin</h3>
+            <p>Every unfollow lights up as a vivid circular avatar in the real-time clock visualizer — spinning around like a live radar.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRICING ===== -->
+  <section class="pricing section" id="pricing">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Simple Pricing</span>
+        <h2 class="section-title">One tool. <span class="gradient-text">Every budget.</span></h2>
+        <p class="section-desc">All plans include every feature. Pick the duration that works for you.</p>
+      </div>
+
+      <div class="billing-toggle">
+        <span>Monthly</span>
+        <label class="switch">
+          <input type="checkbox" id="billingToggle" />
+          <span class="slider-pill"></span>
+        </label>
+        <span>Annual <span class="badge-save">Save 50%</span></span>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="pricing-card" data-plan="monthly">
+          <div class="plan-name">Monthly</div>
+          <div class="plan-price">
+            <span class="price-currency">$</span>
+            <span class="price-amount">8.99</span>
+            <span class="price-period">/month</span>
+          </div>
+          <div class="plan-desc">Try it out, cancel anytime.</div>
+          <ul class="plan-features">
+            <li><span class="check">✓</span> Unlimited unfollows</li>
+            <li><span class="check">✓</span> Live clock visualizer</li>
+            <li><span class="check">✓</span> Non-follower detection</li>
+            <li><span class="check">✓</span> No login needed</li>
+            <li><span class="check">✓</span> Instant updates</li>
+          </ul>
+          <a href="https://zakirkhan6269.gumroad.com/l/oktqr" target="_blank" class="btn btn-outline plan-btn">Get Monthly</a>
+        </div>
+
+        <div class="pricing-card featured">
+          <div class="plan-badge">Most Popular</div>
+          <div class="plan-name">Quarterly</div>
+          <div class="plan-price">
+            <span class="price-currency">$</span>
+            <span class="price-amount">26.97</span>
+            <span class="price-period">/3 months</span>
+          </div>
+          <div class="plan-desc">$8.99/mo — same rate, billed every quarter.</div>
+          <ul class="plan-features">
+            <li><span class="check">✓</span> Everything in Monthly</li>
+            <li><span class="check">✓</span> Priority support</li>
+            <li><span class="check">✓</span> Early feature access</li>
+            <li><span class="check">✓</span> Seamless auto-renewal</li>
+            <li><span class="check">✓</span> Cancel anytime</li>
+          </ul>
+          <a href="https://zakirkhan6269.gumroad.com/l/oktqr" target="_blank" class="btn btn-primary plan-btn">Get Quarterly</a>
+        </div>
+
+        <div class="pricing-card" data-plan="biannual">
+          <div class="plan-name">6 Months</div>
+          <div class="plan-price">
+            <span class="price-currency">$</span>
+            <span class="price-amount">53.94</span>
+            <span class="price-period">/6 months</span>
+          </div>
+          <div class="plan-desc">Solid commitment, zero extras.</div>
+          <ul class="plan-features">
+            <li><span class="check">✓</span> Everything in Quarterly</li>
+            <li><span class="check">✓</span> Extended access</li>
+            <li><span class="check">✓</span> All future updates</li>
+            <li><span class="check">✓</span> Priority support</li>
+            <li><span class="check">✓</span> Cancel anytime</li>
+          </ul>
+          <a href="https://zakirkhan6269.gumroad.com/l/oktqr" target="_blank" class="btn btn-outline plan-btn">Get 6 Months</a>
+        </div>
+
+        <div class="pricing-card" data-plan="yearly">
+          <div class="plan-name">Yearly</div>
+          <div class="plan-price">
+            <span class="price-currency">$</span>
+            <span class="price-amount">107.88</span>
+            <span class="price-period">/year</span>
+          </div>
+          <div class="plan-desc">Best long-term value at $8.99/mo.</div>
+          <ul class="plan-features">
+            <li><span class="check">✓</span> Everything included</li>
+            <li><span class="check">✓</span> 12 months of access</li>
+            <li><span class="check">✓</span> All future features</li>
+            <li><span class="check">✓</span> VIP support</li>
+            <li><span class="check">✓</span> Guaranteed pricing</li>
+          </ul>
+          <a href="https://zakirkhan6269.gumroad.com/l/oktqr" target="_blank" class="btn btn-outline plan-btn">Get Yearly</a>
+        </div>
+      </div>
+
+      <div class="plan-mega">
+        <div class="plan-mega-left">
+          <div class="plan-mega-badge">Best Value</div>
+          <div class="plan-mega-title">2-Year Plan</div>
+          <div class="plan-mega-desc">Lock in your rate for two full years. Full access, all future updates, zero price hikes.</div>
+        </div>
+        <div class="plan-mega-right">
+          <div class="plan-mega-price">$215.76 <span>/ 2 years</span></div>
+          <a href="https://zakirkhan6269.gumroad.com/l/oktqr" target="_blank" class="btn btn-primary btn-lg">Get 2-Year Plan</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SOCIAL PROOF ===== -->
+  <section class="reviews section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Real Users</span>
+        <h2 class="section-title">What people are <span class="gradient-text">saying</span></h2>
+      </div>
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p>"Finally cleaned up 800+ ghost followers in under 5 minutes. This is the tool I needed."</p>
+          <div class="reviewer">@tiktok_creator</div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p>"The live clock visualizer is mesmerizing. You literally watch your feed get cleaner in real time."</p>
+          <div class="reviewer">@social_growth</div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p>"No login, no sketchy permissions. It just works. Exactly what a Chrome extension should be."</p>
+          <div class="reviewer">@digital_marketer</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="faq section" id="faq">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">FAQ</span>
+        <h2 class="section-title">Common <span class="gradient-text">questions</span></h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q">Does this require my TikTok password?
+            <svg class="faq-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a"><p>No. The extension works within your existing logged-in TikTok browser session. We never ask for or store your credentials.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Can I undo an unfollow?
+            <svg class="faq-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a"><p>Unfollows are permanent through this tool. TikTok does not expose a bulk re-follow API. We recommend running "Unfollow Non-Followers" for safer, targeted cleanup.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Will my TikTok account get banned?
+            <svg class="faq-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a"><p>The extension operates at a safe speed to respect TikTok's rate limits. Thousands of users have used it without account issues. As with any tool, use it responsibly.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">What browsers are supported?
+            <svg class="faq-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a"><p>Currently available for Google Chrome and all Chromium-based browsers (Edge, Brave, Opera).</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">How do I cancel my subscription?
+            <svg class="faq-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a"><p>You can cancel anytime through Gumroad, our payment platform. No cancellation fees, no questions asked.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA BANNER ===== -->
+  <section class="cta-banner">
+    <div class="container">
+      <div class="cta-inner">
+        <div class="cta-orbs">
+          <div class="cta-orb cta-orb1"></div>
+          <div class="cta-orb cta-orb2"></div>
+          <div class="cta-orb cta-orb3"></div>
+        </div>
+        <h2>Ready to clean up your TikTok?</h2>
+        <p>Join 604+ users who took back control of their feed.</p>
+        <div class="cta-buttons">
+          <a href="https://zakirkhan6269.gumroad.com/l/oktqr" target="_blank" class="btn btn-primary btn-lg btn-glow">
+            Start for $8.99/month
+          </a>
+          <a href="https://chromewebstore.google.com/detail/nkmoikigidkddlclieocfgjfgifimcln?utm_source=item-share-cb" target="_blank" class="btn btn-ghost btn-lg">
+            View Chrome Store
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#" class="nav-logo">
+            <div class="logo-icon">
+              <svg width="22" height="22" viewBox="0 0 26 26" fill="none">
+                <path d="M13 2C7 2 2 7 2 13s5 11 11 11 11-5 11-11S19 2 13 2z" fill="url(#footerLg)"/>
+                <path d="M17 9v5.5a2.5 2.5 0 01-5 0V9" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+                <path d="M17 9c1.5 0 2.5 1 2.5 2.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+                <defs>
+                  <linearGradient id="footerLg" x1="2" y1="2" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#ff2d55"/><stop offset="1" stop-color="#ff6b35"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <span class="logo-text">Unfollow<span class="logo-pro">Pro</span></span>
+          </a>
+          <p>One-click TikTok cleanup.<br/>Fast. Private. Effective.</p>
+          <p class="footer-dev">Made with ❤️ by <strong>Zakir Khan</strong></p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-col">
+            <h4>Product</h4>
+            <a href="#features">Features</a>
+            <a href="#how-it-works">How It Works</a>
+            <a href="#pricing">Pricing</a>
+          </div>
+          <div class="footer-col">
+            <h4>Links</h4>
+            <a href="https://chromewebstore.google.com/detail/nkmoikigidkddlclieocfgjfgifimcln?utm_source=item-share-cb" target="_blank">Chrome Store</a>
+            <a href="https://zakirkhan6269.gumroad.com/l/oktqr" target="_blank">Buy Now</a>
+            <a href="#faq">FAQ</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 UnfollowPro by Zakir Khan. All rights reserved. Not affiliated with TikTok or ByteDance.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
